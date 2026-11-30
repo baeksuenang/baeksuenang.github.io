@@ -132,7 +132,7 @@
       rr(ctx, 8 + k * 3, 40 - k * 3, 204, 46, 8);
       ctx.fillStyle = k ? "#fff" : C.s; ctx.fill(); ctx.strokeStyle = k ? C.l : C.a; ctx.lineWidth = 1.3; ctx.stroke();
     }
-    text(ctx, tr("Transformer Encoder", "트랜스포머 인코더"), 110, 51, 9.5, C.d, 600);
+    text(ctx, "Transformer Encoder", 110, 51, 9.5, C.d, 600);
     // 양방향 어텐션
     for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
       ctx.globalAlpha = 0.15 + 0.6 * (0.5 + 0.5 * Math.sin(t * 2.4 + i * 1.3 + j * 0.9));
@@ -297,7 +297,7 @@
     const pulse = busy ? 1 + 0.05 * Math.sin(t * 18) : 1;
     ctx.save(); ctx.translate(76, 59); ctx.scale(pulse, pulse);
     rr(ctx, -22, -20, 44, 40, 8); ctx.fillStyle = C.s; ctx.fill(); ctx.strokeStyle = C.a; ctx.lineWidth = 1.8; ctx.stroke();
-    text(ctx, "G", 0, -3, 15, C.d, 600); text(ctx, tr("generator", "생성기"), 0, 11, 7.5, C.d, 500);
+    text(ctx, "G", 0, -3, 15, C.d, 600); text(ctx, "generator", 0, 11, 7.5, C.d, 500);
     ctx.restore();
     arrow(ctx, 100, 59, 120, 59, busy ? C.a : C.m, 1.2);
     // 생성된 28x28 → (여기선 16x16) 손글씨
@@ -313,13 +313,13 @@
   }
 
   const ANIMS = {
-    vlm: { draw: vlm, cap: ["video frames → patches → into the LLM", "비디오 프레임 → 패치 → LLM"] },
-    ml: { draw: ml, cap: ["a perceptron: weighted sum → step → output", "퍼셉트론: 가중합 → 계단 함수 → 출력"] },
-    nlp: { draw: nlp, cap: ["BERT: bidirectional attention fills in [MASK]", "BERT: 양방향 어텐션으로 [MASK] 맞히기"] },
-    diff: { draw: diff, cap: ["data ⇄ 2D Gaussian (forward noise / reverse denoise)", "데이터 ⇄ 2차원 가우시안 (노이즈 추가 / 제거)"] },
-    geo: { draw: geo, cap: ["building a 3D convex hull", "3차원 볼록 껍질 만들기"] },
-    causal: { draw: causal, cap: ["proximal causal inference: hidden U, proxies Z & W", "근접 인과 추론: 숨은 변수 U, 대리 변수 Z와 W"] },
-    gen: { draw: mnist, cap: ["a generator turns random noise z into a handwritten digit (MNIST)", "무작위 노이즈 z를 손글씨 숫자로 바꾸는 생성기 (MNIST)"] }
+    vlm: { draw: vlm, cap: ["video frames → patches → into the LLM", "영상 프레임을 패치로 나눠 LLM에 넣어요"] },
+    ml: { draw: ml, cap: ["a perceptron: weighted sum → step → output", "퍼셉트론: 입력을 가중합해서 출력을 정해요"] },
+    nlp: { draw: nlp, cap: ["BERT: bidirectional attention fills in [MASK]", "BERT: 앞뒤 문맥을 보고 [MASK]를 맞혀요"] },
+    diff: { draw: diff, cap: ["data ⇄ 2D Gaussian (forward noise / reverse denoise)", "데이터에 노이즈를 더했다가 다시 걷어내요"] },
+    geo: { draw: geo, cap: ["building a 3D convex hull", "3D convex hull을 만드는 중"] },
+    causal: { draw: causal, cap: ["proximal causal inference: hidden U, proxies Z & W", "숨은 변수 U를 프록시 Z, W로 대신 살펴봐요"] },
+    gen: { draw: mnist, cap: ["a generator turns random noise z into a handwritten digit (MNIST)", "노이즈 z에서 손글씨 숫자를 만들어내요 (MNIST)"] }
   };
 
   // ---------- 팝업 ----------

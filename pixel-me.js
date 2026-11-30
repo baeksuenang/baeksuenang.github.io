@@ -44,11 +44,11 @@
   const LINES = [   // [영어, 한국어]
     ["Hi there!", "안녕하세요!"],
     ["Nice to meet you!", "만나서 반가워요!"],
-    ["Thanks for stopping by :)", "들러줘서 고마워요 :)"],
-    ["Ask me about video VLMs!", "비디오 VLM이라면 물어보세요!"],
-    ["Still here? Hi again!", "아직 계셨네요? 또 안녕!"],
+    ["Thanks for stopping by :)", "와줘서 고마워요 :)"],
+    ["Ask me about video VLMs!", "비디오 VLM이 궁금하면 물어봐요!"],
+    ["Still here? Hi again!", "아직 있었네요? 또 안녕!"],
     ["My arm is getting tired...", "슬슬 팔이 아파요..."],
-    ["Okay, one last wave!", "진짜 마지막이에요!"]
+    ["Okay, one last wave!", "진짜 마지막 인사예요!"]
   ];
 
   // ---------- 도형 → 도트 ----------

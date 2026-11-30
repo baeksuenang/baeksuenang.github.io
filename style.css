@@ -207,7 +207,7 @@ ul { margin: 0 0 22px; padding-left: 20px; }
 .pubs { list-style: none; padding: 0; margin: 0; }
 .pub { padding: 0 0 36px; }
 .pub .title { font-weight: 600; font-size: 1.1rem; margin-bottom: 4px; }
-.pub .title-ko { display: none; color: var(--muted); font-size: .95rem; }
+.pub .title-ko { display: none; font-weight: 600; margin-bottom: 4px; }
 html[lang="ko"] .pub .title-ko { display: block; }
 .pub .author b { color: var(--link); }
 .pub .venue { color: var(--muted); }
