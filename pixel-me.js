@@ -40,14 +40,15 @@
   // 손 흔드는 각도(도). +는 머리 쪽으로 기울임
   const ANGLES = [-10, 0, 13];
 
-  const LINES = [
-    "Hi there!",
-    "Nice to meet you!",
-    "Thanks for stopping by :)",
-    "Ask me about video VLMs!",
-    "Still here? Hi again!",
-    "My arm is getting tired...",
-    "Okay, one last wave!"
+  const T = (en, ko) => (window.I18N ? I18N.t(en, ko) : en);
+  const LINES = [   // [영어, 한국어]
+    ["Hi there!", "안녕하세요!"],
+    ["Nice to meet you!", "만나서 반가워요!"],
+    ["Thanks for stopping by :)", "들러줘서 고마워요 :)"],
+    ["Ask me about video VLMs!", "비디오 VLM이라면 물어보세요!"],
+    ["Still here? Hi again!", "아직 계셨네요? 또 안녕!"],
+    ["My arm is getting tired...", "슬슬 팔이 아파요..."],
+    ["Okay, one last wave!", "진짜 마지막이에요!"]
   ];
 
   // ---------- 도형 → 도트 ----------
@@ -139,11 +140,13 @@
     timers.push(setTimeout(() => bubble.classList.remove("show"), ms));
   }
 
+  document.addEventListener("lang:change", () => bubble.classList.remove("show"));
+
   function wave() {
     if (busy) return;
     busy = true;
     timers.forEach(clearTimeout); timers = [];
-    say(LINES[count++ % LINES.length], 2200);
+    say(T(...LINES[count++ % LINES.length]), 2200);
 
     if (reduce) {
       draw(1, true);
@@ -160,5 +163,5 @@
   box.addEventListener("click", () => { hinted = true; wave(); });
 
   // 처음 한 번: 클릭 유도
-  setTimeout(() => { if (!hinted) { hinted = true; say("psst... click me", 2600); } }, 1800);
+  setTimeout(() => { if (!hinted) { hinted = true; say(T("psst... click me", "저기... 눌러봐요"), 2600); } }, 1800);
 })();

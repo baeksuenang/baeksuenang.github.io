@@ -12,7 +12,7 @@
 
   const box = document.getElementById("gb-giscus");
   if (!box) return;
-  if (!GISCUS.categoryId) { box.innerHTML = '<p class="gb-empty">The guestbook opens soon.</p>'; return; }
+  if (!GISCUS.categoryId) { box.innerHTML = '<p class="gb-empty" data-ko="방명록을 준비하고 있어요.">The guestbook opens soon.</p>'; return; }
 
   let loaded = false;
   document.addEventListener("otc:open", () => {   // 이스터 에그가 깨질 때 한 번만 불러옴
@@ -25,9 +25,15 @@
       "data-mapping": "specific", "data-term": "guestbook", "data-strict": "1",
       "data-reactions-enabled": "1", "data-emit-metadata": "0", "data-input-position": "top",
       "data-theme": "https://baeksuenang.github.io/giscus-theme.css?v=1",   // 주황 테마 (giscus-theme.css)
-       "data-lang": "en", "data-loading": "lazy"
+       "data-lang": window.I18N ? I18N.lang : "en", "data-loading": "lazy"
     }).forEach(([k, v]) => s.setAttribute(k, v));
     s.crossOrigin = "anonymous"; s.async = true;
     box.appendChild(s);
+  });
+
+  // 언어를 바꾸면 이미 열린 방명록도 바꿈
+  document.addEventListener("lang:change", () => {
+    const f = box.querySelector("iframe.giscus-frame");
+    if (f) f.contentWindow.postMessage({ giscus: { setConfig: { lang: I18N.lang } } }, "https://giscus.app");
   });
 })();

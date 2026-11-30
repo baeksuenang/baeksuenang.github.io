@@ -3,7 +3,8 @@
 (function () {
   const W = 220, H = 130;
   const C = { k: "#1d2327", m: "#6a737b", l: "#e3e6e8", a: "#fc9d0d", d: "#a85f00", s: "#fff3e0" };
-  const FONT = '"Outfit", system-ui, sans-serif';
+  const tr = (en, ko) => (window.I18N ? I18N.t(en, ko) : en);   // [영어, 한국어]
+  const FONT = '"Outfit", "Noto Sans KR", system-ui, sans-serif';
 
   // ---------- 그리기 도구 ----------
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -124,14 +125,14 @@
 
   // ---------- 3. NLP: BERT (양방향 인코더, [MASK] 맞히기) ----------
   function nlp(ctx, t) {
-    const xs = [32, 84, 136, 188], toks = ["[CLS]", "I", "[MASK]", "AI"], bw = 44;
+    const xs = [32, 84, 136, 188], toks = tr(["[CLS]", "I", "[MASK]", "AI"], ["[CLS]", "나는", "[MASK]", "좋아"]), bw = 44;
     const p = (t % 3.4) / 3.4;
     // 인코더 층 (겹쳐진 상자)
     for (let k = 2; k >= 0; k--) {
       rr(ctx, 8 + k * 3, 40 - k * 3, 204, 46, 8);
       ctx.fillStyle = k ? "#fff" : C.s; ctx.fill(); ctx.strokeStyle = k ? C.l : C.a; ctx.lineWidth = 1.3; ctx.stroke();
     }
-    text(ctx, "Transformer Encoder", 110, 51, 9.5, C.d, 600);
+    text(ctx, tr("Transformer Encoder", "트랜스포머 인코더"), 110, 51, 9.5, C.d, 600);
     // 양방향 어텐션
     for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
       ctx.globalAlpha = 0.15 + 0.6 * (0.5 + 0.5 * Math.sin(t * 2.4 + i * 1.3 + j * 0.9));
@@ -150,7 +151,7 @@
       rr(ctx, x - bw / 2, 8, bw, 18, 4);
       ctx.fillStyle = reveal ? C.a : "#fff"; ctx.fill();
       ctx.strokeStyle = isMask ? C.a : C.m; ctx.lineWidth = 1; ctx.stroke();
-      const out = isMask ? (reveal ? "love" : "?") : ["C", "T₁", "", "T₃"][i];
+      const out = isMask ? (reveal ? tr("love", "AI") : "?") : ["C", "T₁", "", "T₃"][i];
       text(ctx, out, x, 17.5, 9.5, reveal ? "#fff" : isMask ? C.d : C.m, 600);
     });
   }
@@ -182,7 +183,7 @@
       ctx.beginPath(); ctx.arc(cx + k * x, cy - k * y, 1.7, 0, Math.PI * 2); ctx.fill();
     });
     const fwd = ph < 0.5;
-    text(ctx, fwd ? "adding noise →" : "← denoising", 6, 124, 9.5, C.m, 500, "left");
+    text(ctx, fwd ? tr("adding noise →", "노이즈 추가 →") : tr("← denoising", "← 노이즈 제거"), 6, 124, 9.5, C.m, 500, "left");
     ctx.fillStyle = C.l; ctx.fillRect(150, 121, 64, 5);
     ctx.fillStyle = C.a; ctx.fillRect(150, 121, 64 * s, 5);
     text(ctx, "t", 144, 123.5, 9, C.m, 600);
@@ -239,7 +240,7 @@
       const [x, y] = pr(v), h = HULL.onHull.has(i);
       circle(ctx, x, y, h ? 2.6 : 1.8, h ? C.a : C.m);
     });
-    text(ctx, `faces ${shown}/${HULL.F.length}`, 214, 124, 9, C.m, 500, "right");
+    text(ctx, `${tr("faces", "면")} ${shown}/${HULL.F.length}`, 214, 124, 9, C.m, 500, "right");
   }
 
   // ---------- 6. Causal Inference: 근접 인과추론 그래프 ----------
@@ -296,7 +297,7 @@
     const pulse = busy ? 1 + 0.05 * Math.sin(t * 18) : 1;
     ctx.save(); ctx.translate(76, 59); ctx.scale(pulse, pulse);
     rr(ctx, -22, -20, 44, 40, 8); ctx.fillStyle = C.s; ctx.fill(); ctx.strokeStyle = C.a; ctx.lineWidth = 1.8; ctx.stroke();
-    text(ctx, "G", 0, -3, 15, C.d, 600); text(ctx, "generator", 0, 11, 7.5, C.d, 500);
+    text(ctx, "G", 0, -3, 15, C.d, 600); text(ctx, tr("generator", "생성기"), 0, 11, 7.5, C.d, 500);
     ctx.restore();
     arrow(ctx, 100, 59, 120, 59, busy ? C.a : C.m, 1.2);
     // 생성된 28x28 → (여기선 16x16) 손글씨
@@ -307,18 +308,18 @@
       const g = Math.round(17 + 238 * v);
       ctx.fillStyle = `rgb(${g},${g},${g})`; ctx.fillRect(gx + i * cs, gy + j * cs, cs, cs);
     }
-    text(ctx, busy ? "generating…" : `sample: "${DIGITS[cyc % DIGITS.length]}"`, gx + 40, 114, 9, busy ? C.m : C.d, 600);
+    text(ctx, busy ? tr("generating…", "생성 중…") : `${tr("sample", "샘플")}: "${DIGITS[cyc % DIGITS.length]}"`, gx + 40, 114, 9, busy ? C.m : C.d, 600);
     text(ctx, "z ~ N(0, I)", 4, 114, 8.5, C.m, 500, "left");
   }
 
   const ANIMS = {
-    vlm: { draw: vlm, cap: "video frames → patches → into the LLM" },
-    ml: { draw: ml, cap: "a perceptron: weighted sum → step → output" },
-    nlp: { draw: nlp, cap: "BERT: bidirectional attention fills in [MASK]" },
-    diff: { draw: diff, cap: "data ⇄ 2D Gaussian (forward noise / reverse denoise)" },
-    geo: { draw: geo, cap: "building a 3D convex hull" },
-    causal: { draw: causal, cap: "proximal causal inference: hidden U, proxies Z & W" },
-    gen: { draw: mnist, cap: "a generator turns random noise z into a handwritten digit (MNIST)" }
+    vlm: { draw: vlm, cap: ["video frames → patches → into the LLM", "비디오 프레임 → 패치 → LLM"] },
+    ml: { draw: ml, cap: ["a perceptron: weighted sum → step → output", "퍼셉트론: 가중합 → 계단 함수 → 출력"] },
+    nlp: { draw: nlp, cap: ["BERT: bidirectional attention fills in [MASK]", "BERT: 양방향 어텐션으로 [MASK] 맞히기"] },
+    diff: { draw: diff, cap: ["data ⇄ 2D Gaussian (forward noise / reverse denoise)", "데이터 ⇄ 2차원 가우시안 (노이즈 추가 / 제거)"] },
+    geo: { draw: geo, cap: ["building a 3D convex hull", "3차원 볼록 껍질 만들기"] },
+    causal: { draw: causal, cap: ["proximal causal inference: hidden U, proxies Z & W", "근접 인과 추론: 숨은 변수 U, 대리 변수 Z와 W"] },
+    gen: { draw: mnist, cap: ["a generator turns random noise z into a handwritten digit (MNIST)", "무작위 노이즈 z를 손글씨 숫자로 바꾸는 생성기 (MNIST)"] }
   };
 
   // ---------- 팝업 ----------
@@ -351,7 +352,7 @@
   }
   function show(li) {
     const key = li.dataset.anim; if (!ANIMS[key]) return;
-    cap.textContent = ANIMS[key].cap; place(li);
+    cap.textContent = tr(...ANIMS[key].cap); place(li);
     if (cur !== key) { cur = key; t0 = performance.now(); cancelAnimationFrame(raf); frame(); }
     pop.classList.add("show");
   }
@@ -366,4 +367,5 @@
   });
   document.addEventListener("click", hide);
   window.addEventListener("resize", hide);
+  document.addEventListener("lang:change", hide);
 })();

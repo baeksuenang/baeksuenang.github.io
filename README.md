@@ -13,6 +13,7 @@
 - `easter.js` — 관심 분야 키워드에 마우스를 올리면 뜨는 애니메이션 (키워드의 `data-anim` 과 `ANIMS` 이름이 연결)
 - `guestbook.js` — 이스터 에그 안 방명록 (giscus: 이 저장소의 GitHub Discussions 에 저장, 데이터베이스 없음) + `giscus-theme.css` (방명록 주황 테마)
 - `hobbies.js` + `data/solvedac.json` + `.github/workflows/hobbies.yml` — 이스터 에그: 관심 분야 아래 "hmm… wanna click?" 을 5번 누르면 깨지고 Off the Clock(solved.ac·체스 카드)이 나타남. solved.ac 는 매일 새벽 3시 자동 갱신 (저장소 Secrets 에 SOLVEDAC_CLIENT_ID / SOLVEDAC_CLIENT_SECRET 필요)
+- `i18n.js` — ENG / KOR 스위치. HTML 은 `data-ko="한국어"`, JS 는 `T("영어", "한국어")`. 영어를 고치면 한국어도 같이 고치기. `주소?lang=ko` 로 열면 바로 한국어
 - `pixel-me.js` — 이름 옆 도트 캐릭터 (클릭하면 손 흔들며 인사). 대사는 `LINES` 배열에서 수정
 
 ## 수정 방법

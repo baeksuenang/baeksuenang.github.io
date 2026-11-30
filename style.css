@@ -6,7 +6,7 @@
   --link: #a85f00;            /* 같은 주황의 진한 버전 — 글자용 (흰 배경에서 잘 읽히게) */
   --accent-soft: #fff3e0;
   --bg: #ffffff;
-  --font: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font: "Outfit", "Noto Sans KR", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -29,6 +29,22 @@ b, strong { font-weight: 600; }
 .top .wrap { display: flex; align-items: baseline; gap: 28px; padding-top: 24px; padding-bottom: 18px; }
 .brand { font-size: 1.25rem; font-weight: 600; color: var(--text); }
 .brand:hover { text-decoration: none; }
+.lang {                              /* ENG / KOR 스위치 (i18n.js) */
+  align-self: center; margin-top: -10px; flex: none; position: relative; display: inline-flex; padding: 2px;
+  border: 0; border-radius: 999px; background: var(--accent-soft); color: var(--link);
+  font: 600 .72rem/1 var(--font); letter-spacing: .03em; cursor: pointer;
+}
+.lang::before {                    /* 움직이는 주황 알약 */
+  content: ""; position: absolute; left: 2px; top: 2px; bottom: 2px; width: calc(50% - 2px); border-radius: 999px;
+  background: var(--accent); transition: transform .2s ease;
+}
+.lang[aria-checked="true"]::before { transform: translateX(100%); }
+.lang span { position: relative; width: 44px; padding: 7px 0; text-align: center; transition: color .2s; }
+.lang[aria-checked="false"] span:first-child, .lang[aria-checked="true"] span:last-child { color: var(--text); }
+.lang:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+html.i18n-wait body { visibility: hidden; }   /* 한국어로 열 때 영어가 번쩍이지 않게 */
+@media (prefers-reduced-motion: reduce) { .lang::before { transition: none; } }
+
 .menu { margin-left: auto; display: flex; gap: 30px; font-size: 1rem; }
 .menu a { color: var(--muted); padding-bottom: 18px; border-bottom: 2px solid transparent; }
 .menu a:hover { color: var(--text); text-decoration: none; }
@@ -191,6 +207,8 @@ ul { margin: 0 0 22px; padding-left: 20px; }
 .pubs { list-style: none; padding: 0; margin: 0; }
 .pub { padding: 0 0 36px; }
 .pub .title { font-weight: 600; font-size: 1.1rem; margin-bottom: 4px; }
+.pub .title-ko { display: none; color: var(--muted); font-size: .95rem; }
+html[lang="ko"] .pub .title-ko { display: block; }
 .pub .author b { color: var(--link); }
 .pub .venue { color: var(--muted); }
 .pub .award { font-size: .88rem; color: var(--link); font-weight: 500; }
@@ -210,7 +228,7 @@ ul { margin: 0 0 22px; padding-left: 20px; }
 .entry time { color: var(--muted); font-size: .9rem; white-space: nowrap; padding-top: 1px; }
 
 /* CV 셀: 항목마다 상자. 사진/링크가 있는 셀(.has-more)은 마우스를 올리면 펼쳐짐 */
-.entries:has(.cell) { display: grid; gap: 12px; }
+.entries:has(.cell) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .entry.cell {
   display: block; position: relative; padding: 16px 20px;
   border: 1px solid var(--line); border-radius: 12px; background: #fff;
@@ -261,7 +279,8 @@ footer .wrap { padding-top: 26px; padding-bottom: 56px; font-size: .85rem; color
 /* ===== 모바일 ===== */
 @media (max-width: 600px) {
   .top .wrap { flex-wrap: wrap; gap: 4px; padding-bottom: 0; }
-  .menu { margin-left: 0; width: 100%; }
+  .menu { margin-left: 0; width: 100%; order: 3; }
+  .lang { margin: 0 0 0 auto; }
   .hobbies { grid-template-columns: 1fr; }
   .crack-zone { margin-top: 100px; }
   html { font-size: 17px; }

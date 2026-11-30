@@ -3,138 +3,141 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CV · SeongHyun Baek</title>
+  <title data-ko="이력 · 백성현">CV · SeongHyun Baek</title>
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="images/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261126d">
+  <link rel="stylesheet" href="style.css?v=20261130a">
+  <script src="i18n.js?v=20261130a"></script>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><span class="given">SeongHyun</span> Baek</a>
+    <a class="brand" href="/" data-ko="백<span class=&quot;given&quot;>성현</span>"><span class="given">SeongHyun</span> Baek</a>
     <nav class="menu">
-      <a href="/">About</a>
-      <a href="/cv" class="active">CV</a>
-      <a href="/publications">Publications</a>
+      <a href="/" data-ko="소개">About</a>
+      <a href="/cv" class="active" data-ko="이력">CV</a>
+      <a href="/publications" data-ko="논문">Publications</a>
     </nav>
+    <!-- 언어 스위치: i18n.js -->
+    <button class="lang" type="button" role="switch" aria-checked="false" aria-label="Korean" data-ko-aria="한국어"><span>ENG</span><span>KOR</span></button>
   </div>
 </header>
 
 <main class="wrap">
-  <h1>Curriculum Vitae</h1>
+  <h1 data-ko="이력">Curriculum Vitae</h1>
 
   <!-- 각 항목 = <li class="entry cell">. 마우스를 올리면 펼쳐지는 사진/링크는 <div class="cell-more"> 안에 -->
-  <h2>Education</h2>
+  <h2 data-ko="학력">Education</h2>
   <ul class="entries">
     <li class="entry cell">
       <div class="cell-main">
-        <div>
+        <div data-ko="<span class=&quot;what&quot;>인공지능학과 · 수학과 학사</span> (복수전공), 충남대학교<span class=&quot;sub&quot;>전체 평점 4.24 / 4.5 · 인공지능 전공 4.46 / 4.5 · 수학 전공 4.0 / 4.5</span>">
           <span class="what">B.S. in Artificial Intelligence and Mathematics</span> (double major), Chungnam National University
           <span class="sub">GPA 4.24 / 4.5 · AI major 4.46 / 4.5 · Mathematics major 4.0 / 4.5</span>
         </div>
-        <time>2024 – 2030 (expected)</time>
+        <time data-ko="2024 – 2030 (졸업 예정)">2024 – 2030 (expected)</time>
       </div>
     </li>
   </ul>
 
-  <h2>Research Experience</h2>
+  <h2 data-ko="연구 경력">Research Experience</h2>
   <ul class="entries">
     <li class="entry cell has-more" tabindex="0">
       <div class="cell-main">
-        <div><span class="what">Undergraduate Researcher</span>, CNU MADE Lab<span class="sub">Advisor: Prof. Jongryul Lee · Memory analysis of video vision-language models (VLMs)</span></div>
-        <time>Present</time>
+        <div data-ko="<span class=&quot;what&quot;>학부연구생</span>, CNU MADE Lab<span class=&quot;sub&quot;>지도교수: Jongryul Lee · 비디오 비전-언어 모델(VLM) 기억 분석 연구</span>"><span class="what">Undergraduate Researcher</span>, CNU MADE Lab<span class="sub">Advisor: Prof. Jongryul Lee · Memory analysis of video vision-language models (VLMs)</span></div>
+        <time data-ko="현재">Present</time>
       </div>
       <div class="cell-more">
-        <div class="cell-links"><a href="https://madelab-cnu.com/">MADE Lab website ↗</a></div>
+        <div class="cell-links"><a href="https://madelab-cnu.com/" data-ko="MADE Lab 홈페이지 ↗">MADE Lab website ↗</a></div>
       </div>
     </li>
     <li class="entry cell has-more" tabindex="0">
       <div class="cell-main">
-        <div><span class="what">Visiting Student</span>, University of Illinois Urbana-Champaign<span class="sub">CNU Global Talent Track · Took a course on diffusion models, which led to a publication (ICCE-Asia 2026)</span></div>
-        <time>Jul – Aug 2026</time>
+        <div data-ko="<span class=&quot;what&quot;>방문 학생</span>, 일리노이 대학교 어바나-샴페인 (UIUC)<span class=&quot;sub&quot;>충남대학교 글로벌 인재트랙 · 확산 모델 강의 수강 후 논문 출판 (ICCE-Asia 2026)</span>"><span class="what">Visiting Student</span>, University of Illinois Urbana-Champaign<span class="sub">CNU Global Talent Track · Took a course on diffusion models, which led to a publication (ICCE-Asia 2026)</span></div>
+        <time data-ko="2026년 7 – 8월">Jul – Aug 2026</time>
       </div>
       <div class="cell-more">
         <div class="cell-media">
-          <a href="images/uiuc-certificate.jpg"><img src="images/uiuc-certificate.jpg" alt="Holding the Certificate of Recognition at UIUC" loading="lazy"></a>
-          <a href="images/uiuc-ceremony.jpg"><img src="images/uiuc-ceremony.jpg" alt="Certificate ceremony, Global Education and Training, UIUC" loading="lazy"></a>
+          <a href="images/uiuc-certificate.jpg"><img src="images/uiuc-certificate.jpg" data-ko-alt="UIUC에서 수료증을 들고 찍은 사진" alt="Holding the Certificate of Recognition at UIUC" loading="lazy"></a>
+          <a href="images/uiuc-ceremony.jpg"><img src="images/uiuc-ceremony.jpg" data-ko-alt="UIUC Global Education and Training 수료식" alt="Certificate ceremony, Global Education and Training, UIUC" loading="lazy"></a>
         </div>
-        <div class="cell-links"><a href="files/warm-start-diffusion-icce-asia-2026.pdf">Resulting paper (PDF) ↗</a></div>
+        <div class="cell-links"><a href="files/warm-start-diffusion-icce-asia-2026.pdf" data-ko="출판 논문 (PDF) ↗">Resulting paper (PDF) ↗</a></div>
       </div>
     </li>
   </ul>
 
-  <h2>Awards</h2>
+  <h2 data-ko="수상">Awards</h2>
   <ul class="entries">
     <li class="entry cell has-more" tabindex="0">
       <div class="cell-main">
-        <div><span class="what">Grand Prize</span> (Deputy Prime Minister &amp; Minister of Science and ICT Award), 2026 AI·SW-Centered University Digital Competition — AI Track
+        <div data-ko="<span class=&quot;what&quot;>대상</span> (부총리 겸 과학기술정보통신부장관상), 2026 AI·SW중심대학 디지털 경진대회 AI 부문<span class=&quot;sub&quot;>본선 1위 · mmBERT 앙상블과 지식 증류를 활용한 AI 에이전트 행동 예측 (14종 분류)</span>"><span class="what">Grand Prize</span> (Deputy Prime Minister &amp; Minister of Science and ICT Award), 2026 AI·SW-Centered University Digital Competition — AI Track
           <span class="sub">1st place of the final round · AI agent action prediction (14-class) with mmBERT ensembles and knowledge distillation</span></div>
         <time>2026</time>
       </div>
       <div class="cell-more">
         <div class="cell-links">
-          <a href="https://lifenlearning.chosun.com/pan/site/data/html_dir/2026/08/12/2026081201777.html">News article ↗</a>
-          <a href="https://github.com/Dacon-2026">Code &amp; slides (GitHub) ↗</a>
+          <a href="https://lifenlearning.chosun.com/pan/site/data/html_dir/2026/08/12/2026081201777.html" data-ko="뉴스 기사 ↗">News article ↗</a>
+          <a href="https://github.com/Dacon-2026" data-ko="코드 · 발표자료 (GitHub) ↗">Code &amp; slides (GitHub) ↗</a>
         </div>
       </div>
     </li>
     <li class="entry cell">
       <div class="cell-main">
-        <div><span class="what">Top Excellence Award</span> (President of NIA Award), Data Creator Camp 2026
+        <div data-ko="<span class=&quot;what&quot;>최우수상</span> (한국지능정보사회진흥원 원장상), 2026 데이터 크리에이터 캠프<span class=&quot;sub&quot;>한국지능정보사회진흥원 (NIA)</span>"><span class="what">Top Excellence Award</span> (President of NIA Award), Data Creator Camp 2026
           <span class="sub">National Information Society Agency (NIA)</span></div>
-        <time>Sep – Nov 2026</time>
+        <time data-ko="2026년 9 – 11월">Sep – Nov 2026</time>
       </div>
     </li>
     <li class="entry cell has-more" tabindex="0">
       <div class="cell-main">
-        <div><span class="what">Excellence Award</span> (President of ETRI Award), 5th ETRI Human Understanding AI Paper Competition
+        <div data-ko="<span class=&quot;what&quot;>우수상</span> (한국전자통신연구원장상), 제5회 ETRI 휴먼이해 인공지능 논문경진대회<span class=&quot;sub&quot;>근접 인과 추론을 활용한 라이프로그 기반 수면 예측 · ICTC 2026 발표</span>"><span class="what">Excellence Award</span> (President of ETRI Award), 5th ETRI Human Understanding AI Paper Competition
           <span class="sub">Lifelog-based sleep prediction with proximal causal inference · presented at ICTC 2026</span></div>
         <time>2026</time>
       </div>
       <div class="cell-more">
         <div class="cell-links">
-          <a href="https://computer.cnu.ac.kr/computer/notice/cse.do?mode=view&amp;articleNo=600917&amp;article.offset=0&amp;articleLimit=10">CNU news ↗</a>
-          <a href="files/proximal-causal-sleep-ictc-2026.pdf">Paper (PDF) ↗</a>
+          <a href="https://computer.cnu.ac.kr/computer/notice/cse.do?mode=view&amp;articleNo=600917&amp;article.offset=0&amp;articleLimit=10" data-ko="충남대 소식 ↗">CNU news ↗</a>
+          <a href="files/proximal-causal-sleep-ictc-2026.pdf" data-ko="논문 (PDF) ↗">Paper (PDF) ↗</a>
         </div>
       </div>
     </li>
     <li class="entry cell has-more" tabindex="0">
       <div class="cell-main">
-        <div><span class="what">Contestant</span>, The 2026 ICPC Asia-Pacific Seoul Regional Contest
+        <div data-ko="<span class=&quot;what&quot;>출전</span>, 2026 ICPC 아시아-태평양 서울 리저널<span class=&quot;sub&quot;>충남대학교 “the last leaf” 팀 · 킨텍스, 2026년 11월 13–14일</span>"><span class="what">Contestant</span>, The 2026 ICPC Asia-Pacific Seoul Regional Contest
           <span class="sub">Team “the last leaf”, Chungnam National University · KINTEX, Nov 13–14, 2026</span></div>
         <time>2026</time>
       </div>
       <div class="cell-more">
         <div class="cell-media">
-          <a href="images/icpc-2026.jpg"><img class="wide" src="images/icpc-2026.jpg" alt="Team the last leaf at the 2026 ICPC Seoul Regional" loading="lazy"></a>
+          <a href="images/icpc-2026.jpg"><img class="wide" src="images/icpc-2026.jpg" data-ko-alt="2026 ICPC 서울 리저널에 출전한 the last leaf 팀" alt="Team the last leaf at the 2026 ICPC Seoul Regional" loading="lazy"></a>
         </div>
       </div>
     </li>
   </ul>
 
-  <h2>Timeline</h2>
+  <h2 data-ko="타임라인">Timeline</h2>
   <ul class="timeline">
-    <li><time>2026.09–11</time><span>Data Creator Camp 2026: Top Excellence Award (President of NIA Award)</span></li>
-    <li><time>2026.11</time><span>Competed in the ICPC Seoul Regional</span></li>
-    <li><time>2026.07–08</time><span>Visited UIUC through the CNU Global Talent Track; studied diffusion models and published a paper</span></li>
-    <li><time>2026.07</time><span>Won the Grand Prize (1st, AI Track) at the AI·SW-Centered University Digital Competition</span></li>
-    <li><time>2026.04–10</time><span>5th ETRI Human Understanding AI Paper Competition: Excellence Award, presented at ICTC 2026</span></li>
-    <li><time>2024.03</time><span>Entered Chungnam National University</span></li>
+    <li><time>2026.09–11</time><span data-ko="2026 데이터 크리에이터 캠프 최우수상 (한국지능정보사회진흥원 원장상)">Data Creator Camp 2026: Top Excellence Award (President of NIA Award)</span></li>
+    <li><time>2026.11</time><span data-ko="ICPC 서울 리저널 출전">Competed in the ICPC Seoul Regional</span></li>
+    <li><time>2026.07–08</time><span data-ko="충남대학교 글로벌 인재트랙으로 UIUC 방문, 확산 모델 강의 수강 후 논문 출판">Visited UIUC through the CNU Global Talent Track; studied diffusion models and published a paper</span></li>
+    <li><time>2026.07</time><span data-ko="AI·SW중심대학 디지털 경진대회 AI 부문 대상 (1위)">Won the Grand Prize (1st, AI Track) at the AI·SW-Centered University Digital Competition</span></li>
+    <li><time>2026.04–10</time><span data-ko="제5회 ETRI 휴먼이해 인공지능 논문경진대회 우수상, ICTC 2026 발표">5th ETRI Human Understanding AI Paper Competition: Excellence Award, presented at ICTC 2026</span></li>
+    <li><time>2024.03</time><span data-ko="충남대학교 입학">Entered Chungnam National University</span></li>
   </ul>
 
-  <h2>Skills</h2>
+  <h2 data-ko="기술">Skills</h2>
   <table class="skills">
-    <tr><td>Programming</td><td>Python, PyTorch, C, Dart</td></tr>
-    <tr><td>Languages</td><td>Korean (native), English</td></tr>
+    <tr><td data-ko="프로그래밍">Programming</td><td>Python, PyTorch, C, Dart</td></tr>
+    <tr><td data-ko="언어">Languages</td><td data-ko="한국어 (모국어), 영어">Korean (native), English</td></tr>
   </table>
 </main>
 
-<footer><div class="wrap">© 2026 SeongHyun Baek · Last updated Nov 2026</div></footer>
+<footer><div class="wrap" data-ko="© 2026 백성현 · 2026년 11월 업데이트">© 2026 SeongHyun Baek · Last updated Nov 2026</div></footer>
 
 <script src="cv.js?v=20261126d"></script>
 
